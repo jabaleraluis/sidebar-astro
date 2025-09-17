@@ -1,0 +1,26 @@
+---
+import Sidebar from "@components/structure/Sidebar.astro";
+import "../css/style.css";
+
+const { title, description } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="/src/assets/icon/code.svg" type="image/x-icon" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="dark collapsed">
+    <div class="layout">
+      <Sidebar />
+      <main>
+        <slot />
+      </main>
+    </div>
+    <script type="module" src="/src/scripts/script.js"></script>
+  </body>
+</html>
